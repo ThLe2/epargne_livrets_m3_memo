@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mémo — L'épargne logement : le compte et le plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cambria&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --prune:#8C1E70; --prune-dark:#5E1349; --prune-light:#F4E6EE;
+    --vert:#283C28; --gris:#3C3C3C; --gris-moy:#8A7A85; --trame:#E8DCE5; --fond:#FAF6F8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--gris);font-family:'Karla',Calibri,system-ui,sans-serif;font-size:15px;line-height:1.5;}
+  .page{max-width:1000px;margin:0 auto;padding:26px 22px 60px;}
+  header.top{border:2px solid var(--prune);border-radius:8px;padding:16px 20px;margin-bottom:8px;}
+  header.top .marque{font-family:Cambria,Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--prune);margin:0 0 2px;}
+  header.top h1{font-family:Cambria,Georgia,serif;font-weight:400;font-size:1.5rem;color:var(--prune);margin:0;}
+  header.top h1 em{font-style:italic;font-weight:700;}
+  .maj{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--gris-moy);margin:10px 0 22px;}
+  .badge{display:inline-block;padding:3px 9px;border-radius:11px;font-size:.74rem;font-weight:700;letter-spacing:.02em;}
+  .badge.live{background:#E7F3EC;color:#1F5537;border:1px solid #BFE0CC;}
+  .badge.local{background:#FDF3E7;color:#8A5A00;border:1px solid #E9D3AC;}
+  .badge.wait{background:#EFEFEF;color:#666;border:1px solid #DDD;}
+  h2.sec{background:var(--prune-dark);color:#fff;font-family:Cambria,Georgia,serif;font-size:1.05rem;font-weight:700;
+         margin:26px 0 0;padding:9px 16px;border-radius:6px 6px 0 0;}
+  .bloc{border:1px solid var(--trame);border-top:none;border-radius:0 0 6px 6px;padding:16px 16px 6px;}
+  table{width:100%;border-collapse:collapse;margin-bottom:12px;}
+  th{background:var(--prune);color:#fff;font-size:.8rem;font-weight:700;text-align:left;padding:9px 10px;border:1px solid var(--prune);}
+  td{padding:8px 10px;border:1px solid var(--trame);font-size:.87rem;vertical-align:middle;}
+  tbody tr:nth-child(odd) td{background:var(--fond);}
+  td.produit{font-weight:700;color:var(--prune-dark);background:var(--prune-light)!important;}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  td.centre{text-align:center;}
+  .note{font-size:.8rem;color:var(--gris-moy);font-style:italic;margin:0 0 14px;}
+  ul{margin:6px 0 14px;padding-left:20px;}
+  li{margin-bottom:5px;font-size:.88rem;}
+  .encadre{background:var(--prune-light);border-radius:6px;padding:12px 15px;margin:6px 0 14px;font-size:.87rem;}
+  .encadre .t{font-weight:700;color:var(--prune-dark);text-transform:uppercase;font-size:.74rem;letter-spacing:.06em;display:block;margin-bottom:5px;}
+  .formule{background:var(--vert);color:#fff;border-radius:6px;padding:12px 15px;text-align:center;font-size:.98rem;margin:10px 0 14px;}
+  .exemple{border-left:3px solid var(--prune);background:var(--fond);padding:10px 14px;margin:6px 0 14px;font-size:.87rem;}
+  footer.bot{margin-top:34px;padding-top:12px;border-top:1px solid var(--trame);text-align:center;font-size:.72rem;color:var(--gris-moy);line-height:1.6;}
+  .err{background:#FBF1F1;border:1px solid #EDD2D2;color:#8D2F2F;padding:10px 14px;border-radius:6px;font-size:.85rem;margin-bottom:14px;display:none;}
+  .err.show{display:block;}
+  @media print{
+    body{font-size:12px;} .page{padding:0;max-width:none;}
+    h2.sec{page-break-after:avoid;} table{page-break-inside:avoid;}
+    .bloc{page-break-inside:avoid;} .maj{margin-bottom:12px;}
+  }
+.imprimer{display:inline-block;background:var(--prune);color:#fff;border:0;padding:8px 14px;border-radius:4px;font-size:14px;cursor:pointer;margin:0 0 6px}.imprimer:hover{background:var(--prune-dark)}@media print{.imprimer{display:none}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <p class="marque">Les fiches Mémo TMK Performances</p>
+    <h1><em>« L'épargne logement : le compte et le plan »</em></h1>
+  </header>
+
+  <button class="imprimer" type="button" onclick="window.print()">Imprimer ou enregistrer en PDF</button>
+  <div class="maj">
+    <span id="badge" class="badge wait">Chargement des valeurs…</span>
+    <span id="majtxt">Valeurs en vigueur au <b id="dateref">—</b> · fiche générée le <b id="dategen">—</b></span>
+  </div>
+  <div class="err" id="err"></div>
+
+  <h2 class="sec">I — Le compte et le plan, face à face</h2>
+  <div class="bloc">
+    <table>
+      <thead><tr><th></th><th>Compte épargne logement (CEL)</th><th>Plan épargne logement (PEL)</th></tr></thead>
+      <tbody>
+        <tr><td class="produit">Nature</td><td>Un contrat, pas un livret : un engagement dans le temps en échange d'un droit à prêt</td><td>Un contrat, pas un livret : un engagement dans le temps en échange d'un droit à prêt</td></tr>
+        <tr><td class="produit">Dépôt à l'ouverture</td><td class="num" id="cel-dep">—</td><td class="num" id="pel-dep">—</td></tr>
+        <tr><td class="produit">Plafond de versements</td><td class="num" id="cel-plaf">—</td><td class="num" id="pel-plaf">—</td></tr>
+        <tr><td class="produit">Taux brut</td><td class="num" id="cel-taux">—</td><td class="num" id="pel-taux">—</td></tr>
+        <tr><td class="produit">Retrait</td><td>Possible à tout moment : le compte reste ouvert</td><td>Le moindre retrait <b>clôture le plan</b></td></tr>
+        <tr><td class="produit">Logique</td><td>La souplesse, au prix d'un plafond et d'un taux plus faibles</td><td>La contrainte, en échange d'un plafond, d'un taux et d'un droit à prêt plus élevés</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Les deux se cumulent : un client peut détenir en même temps un CEL et un PEL.</p>
+    <div class="encadre"><span class="t">La phrase à retenir</span>
+      Sur le compte, on retire quand on veut sans rien perdre ; sur le plan, le moindre retrait ferme le contrat.</div>
+  </div>
+
+  <h2 class="sec">II — Le taux du plan : fixé à l'ouverture, garanti jusqu'au bout</h2>
+  <div class="bloc">
+    <ul>
+      <li>Le taux d'un PEL est arrêté le jour de son ouverture et ne bouge plus jusqu'au terme du plan.</li>
+      <li>Deux plans ouverts à quelques années d'intervalle ne rapportent donc pas la même chose.</li>
+    </ul>
+    <table><thead><tr><th>Plans ouverts</th><th style="text-align:right">Taux brut, garanti jusqu'au terme</th></tr></thead><tbody id="tbl-pel"></tbody></table>
+    <div class="encadre"><span class="t">Le réflexe n° 1 : « De quand date le plan ? »</span>
+      Sans l'année d'ouverture, impossible d'analyser la rémunération, la fiscalité ou le droit à prêt.
+      La formulation : « Votre plan porte le taux du jour où il a été ouvert et il le gardera jusqu'au bout. Avant de vous répondre, j'ai besoin de savoir de quelle année il date. »</div>
+  </div>
+
+  <h2 class="sec">III — Les deux paliers du PEL</h2>
+  <div class="bloc">
+    <p class="note" style="font-style:normal;color:var(--gris)">Pour les plans ouverts depuis mars 2011 :</p>
+    <ul>
+      <li id="pal-1">Au bout de 10 ans : fin des versements. On ne peut plus rien ajouter ; l'épargne déjà présente continue de produire.</li>
+      <li id="pal-2">Au bout de 15 ans : fin de vie du plan. Les sommes basculent automatiquement sur un produit d'épargne classique et la rémunération du plan disparaît.</li>
+    </ul>
+    <div class="encadre"><span class="t">Point d'actualité</span>
+      <span id="pal-actu">Depuis mars 2026, les premiers plans soumis à cette limite arrivent à échéance : c'est le moment de faire le point avec les clients concernés.</span></div>
+  </div>
+
+  <h2 class="sec">IV — Le droit à prêt</h2>
+  <div class="bloc">
+    <ul>
+      <li>Plus l'épargne a produit d'intérêts, plus le droit à prêt est important.</li>
+      <li>L'effet de balancier : un plan ancien, ouvert quand les taux étaient hauts, rémunère bien l'épargne mais donne accès à un crédit cher ; un plan récent ouvert en période de taux bas rapporte peu mais donne accès à un crédit bon marché.</li>
+      <li>Le droit à prêt s'évalue donc en comparant le taux du contrat aux conditions du marché au moment où le projet se réalise.</li>
+      <li id="pret-2026">Taux du prêt attaché aux plans ouverts en 2026 : —</li>
+    </ul>
+    <p class="note">Un client sans aucun projet immobilier passe à côté de la moitié de l'intérêt du dispositif.</p>
+  </div>
+
+  <h2 class="sec">V — La fiscalité : la date d'ouverture fait la loi</h2>
+  <div class="bloc">
+    <ul>
+      <li>Les intérêts supportent toujours les prélèvements sociaux.</li>
+      <li>Pour les comptes et plans ouverts depuis le 1<sup>er</sup> janvier 2018, ils supportent en plus l'impôt sur le revenu.</li>
+      <li>Les contrats plus anciens conservent le régime en vigueur à leur ouverture.</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">L'essentiel en sept points</h2>
+  <div class="bloc">
+    <ul>
+      <li>Ce n'est pas un livret : c'est un contrat, avec une durée et un droit à prêt.</li>
+      <li>Le CEL est souple : un retrait ne ferme rien.</li>
+      <li>Le PEL est contraignant : le moindre retrait clôture le contrat.</li>
+      <li>Le taux du PEL est fixé à l'ouverture et garanti jusqu'au bout : la date commande tout.</li>
+      <li id="ess-5">Deux paliers : 10 ans pour verser, 15 ans de durée de vie.</li>
+      <li>Plus les intérêts acquis sont importants, plus le droit à prêt est élevé.</li>
+      <li>On commence toujours par demander de quand date le plan.</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">Sources</h2>
+  <div class="bloc">
+    <ul>
+      <li>Code monétaire et financier, articles L. 315-1 et suivants et R. 315-1 et suivants (épargne logement).</li>
+      <li>Code général des impôts, article 157, 9° <i>bis</i> (intérêts des plans et comptes ouverts avant le 1<sup>er</sup> janvier 2018).</li>
+      <li>Valeurs (dépôts, plafonds, taux, durées) : table <i>parametres_epargne</i> du LMS TMK Performances, lue à l'ouverture de la fiche.</li>
+      <li>Capsule du module 3 « L'épargne logement : le compte et le plan » et sa transcription.</li>
+    </ul>
+  </div>
+
+  <footer class="bot">
+    TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A<br>
+    <span id="src-note"></span>
+  </footer>
+</div>
+<script>
+/* Fiche mémo générée à partir de parametres_epargne (Supabase), sur le modèle du mémo du module 2.
+   Valeurs lues en direct, repli local si l'appel échoue. */
+const SUPABASE_URL = "https://ibkvyjlglwufxvzxnysa.supabase.co";
+const SUPABASE_KEY = "sb_publishable_xUfZHSOHf4TnBRRyzU_qJA_TcXIMSKX";
+const TABLE = "parametres_epargne";
+const LOCAL = {
+  arbitrage_taux_cel:0.01, cel_plafond:15300, cel_depot_ouverture:300,
+  pel_taux_2026:0.02, pel_taux_2025:0.0175, pel_taux_2024:0.0225, pel_taux_2023:0.02, pel_taux_2016_2022:0.01,
+  pel_taux_pret_2026:0.032, pel_plafond:61200, pel_versement_initial_min:225,
+  pel_duree_max_annees:10, pel_duree_plan_max_annees:15
+};
+const LOCAL_DATE = "2026-08-01";
+const eur = n => (n === undefined || n === null) ? "—" :
+  n.toLocaleString("fr-FR", {minimumFractionDigits: (n % 1 ? 2 : 0), maximumFractionDigits: 2}) + " €";
+const pct = n => (n === undefined || n === null) ? "—" :
+  (n * 100).toLocaleString("fr-FR", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " %";
+const $ = id => document.getElementById(id);
+function rendre(P, dateEffet, source) {
+  $("cel-dep").textContent = eur(P.cel_depot_ouverture);
+  $("pel-dep").textContent = eur(P.pel_versement_initial_min);
+  $("cel-plaf").textContent = eur(P.cel_plafond);
+  $("pel-plaf").textContent = eur(P.pel_plafond);
+  $("cel-taux").textContent = pct(P.arbitrage_taux_cel);
+  $("pel-taux").innerHTML = pct(P.pel_taux_2026) + "<br><span style='font-size:.78rem;color:#8A7A85'>plans ouverts en 2026</span>";
+  $("tbl-pel").innerHTML = [
+    ["du 1<sup>er</sup> août 2016 au 31 décembre 2022", P.pel_taux_2016_2022],
+    ["en 2023", P.pel_taux_2023], ["en 2024", P.pel_taux_2024], ["en 2025", P.pel_taux_2025],
+    ["depuis le 1<sup>er</sup> janvier 2026", P.pel_taux_2026]
+  ].map(l => "<tr><td>" + l[0] + "</td><td class='num'>" + pct(l[1]) + "</td></tr>").join("");
+  $("pal-1").innerHTML = "Au bout de <b>" + P.pel_duree_max_annees + " ans</b> : fin des versements. On ne peut plus rien ajouter ; l'épargne déjà présente continue de produire.";
+  $("pal-2").innerHTML = "Au bout de <b>" + P.pel_duree_plan_max_annees + " ans</b> : fin de vie du plan. Les sommes basculent automatiquement sur un produit d'épargne classique et la rémunération du plan disparaît.";
+  $("pal-actu").innerHTML = "Depuis mars 2026, les premiers plans soumis à la limite de " + P.pel_duree_plan_max_annees + " ans arrivent à échéance : c'est le moment de faire le point avec les clients concernés.";
+  $("ess-5").innerHTML = "Deux paliers : " + P.pel_duree_max_annees + " ans pour verser, " + P.pel_duree_plan_max_annees + " ans de durée de vie.";
+  $("pret-2026").innerHTML = "Taux du prêt attaché aux plans ouverts en 2026 : <b>" + pct(P.pel_taux_pret_2026) + "</b> (hors assurance et frais).";
+  const d = new Date(dateEffet);
+  $("dateref").textContent = isNaN(d) ? dateEffet : d.toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
+  $("dategen").textContent = new Date().toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
+  $("src-note").textContent = source;
+}
+function badge(type, texte) {
+  const b = document.getElementById("badge");
+  b.className = "badge " + type;
+  b.textContent = texte;
+}
+
+async function charger() {
+  const cles = Object.keys(LOCAL);
+  const base = SUPABASE_URL + "/rest/v1/" + TABLE +
+    "?select=cle,valeur,date_effet&cle=in.(" + cles.join(",") + ")";
+
+  /* Deux façons de présenter la clé. La première est celle retenue pour les
+     autres outils du parcours ; la seconde est celle que recommande Supabase
+     pour les clés publiables. On essaie l'une puis l'autre. */
+  async function lire() {
+    if (SUPABASE_KEY.startsWith("__")) throw new Error("clé non renseignée");
+    let r = await fetch(base + "&apikey=" + encodeURIComponent(SUPABASE_KEY));
+    if (!r.ok) {
+      r = await fetch(base, { headers: { apikey: SUPABASE_KEY,
+                                         Authorization: "Bearer " + SUPABASE_KEY } });
+    }
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }
+
+  try {
+    const data = await lire();
+    if (!Array.isArray(data)) throw new Error("réponse inattendue");
+    if (!data.length) {
+      rendre(LOCAL, LOCAL_DATE, "Valeurs de repli — la base a répondu sans aucune ligne");
+      badge("local", "Valeurs de repli");
+      const e = document.getElementById("err");
+      e.className = "err show";
+      e.innerHTML = "<b>Les valeurs à jour n'ont pas pu être lues.</b> La fiche affiche les valeurs de repli : signalez-le à votre formateur.";
+      return;
+    }
+    const P = Object.assign({}, LOCAL);
+    let dmax = null;
+    data.forEach(l => {
+      const v = parseFloat(l.valeur);
+      if (!isNaN(v)) P[l.cle] = v;
+      if (l.date_effet && (!dmax || l.date_effet > dmax)) dmax = l.date_effet;
+    });
+    const manquantes = cles.filter(c => !data.some(l => l.cle === c));
+    rendre(P, dmax || LOCAL_DATE,
+      "Valeurs lues dans " + TABLE + (manquantes.length ? " — " + manquantes.length + " clé(s) absente(s), valeur de repli utilisée" : ""));
+    badge("live", manquantes.length ? "Valeurs à jour (" + manquantes.length + " en repli)" : "Valeurs à jour depuis la base");
+    if (manquantes.length) {
+      const e = document.getElementById("err");
+      e.className = "err show";
+      e.innerHTML = "<b>Certaines valeurs n'ont pas pu être lues</b> et sont remplacées par leur valeur de repli : signalez-le à votre formateur.";
+    }
+  } catch (e) {
+    rendre(LOCAL, LOCAL_DATE, "Valeurs de repli intégrées à la page — la base n'a pas répondu");
+    badge("local", "Valeurs de repli");
+    const el = document.getElementById("err");
+    el.className = "err show";
+    el.innerHTML = "<b>Lecture de la base impossible</b> (" + e.message +
+      "). La fiche affiche les valeurs de repli arrêtées au 1<sup>er</sup> août 2026.";
+  }
+}
+charger();
+</script>
+</body>
+</html>
